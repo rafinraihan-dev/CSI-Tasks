@@ -1,0 +1,61 @@
+{
+  "info": {
+    "name": "Factory Interlock API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:3001/api" }],
+  "item": [
+    {
+      "name": "Health",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+    },
+    {
+      "name": "Create junction",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/junctions",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"id\": \"A\",\n  \"name\": \"Junction A\"\n}" }
+      }
+    },
+    {
+      "name": "List junctions",
+      "request": { "method": "GET", "url": "{{baseUrl}}/junctions" }
+    },
+    {
+      "name": "Get junction",
+      "request": { "method": "GET", "url": "{{baseUrl}}/junctions/A" }
+    },
+    {
+      "name": "Telemetry: vehicle arrived",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/telemetry/events",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"junction_id\": \"A\",\n  \"event_id\": \"e1\",\n  \"event_type\": \"VEHICLE_ARRIVED\",\n  \"vehicle_id\": \"v1\",\n  \"vehicle_type\": \"TRUCK\",\n  \"direction\": \"NORTH\",\n  \"sequence_no\": 2,\n  \"timestamp\": \"2026-01-01T00:00:00Z\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Telemetry: vehicle cleared",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/telemetry/events",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"junction_id\": \"A\",\n  \"event_id\": \"e3\",\n  \"event_type\": \"VEHICLE_CLEARED\",\n  \"vehicle_id\": \"v1\",\n  \"vehicle_type\": \"TRUCK\",\n  \"direction\": \"NORTH\",\n  \"sequence_no\": 3,\n  \"timestamp\": \"2026-01-01T00:00:01Z\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Audit history (filtered)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/junctions/A/history?event_type=EVENT_STALE_IGNORED&direction=NORTH&limit=50"
+      }
+    }
+  ]
+}
