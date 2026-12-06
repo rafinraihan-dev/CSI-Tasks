@@ -1,0 +1,4 @@
+node_modules
+dist
+data/*.db*
+backend/data/*.db*
